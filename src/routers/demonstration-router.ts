@@ -116,7 +116,7 @@ async function startTransfer(req: GestureDemonstrationRequest, res: Response) {
 async function appendData(req: GestureDemonstrationRequest, res: Response) {
     try {
         console.log(req.filePath);
-        await appendArrayToFile(req.filePath, req.file.buffer.buffer)
+        await appendArrayToFile(req.filePath, req.file.buffer.buffer as ArrayBuffer)
         return res.status(201).send("Data received");
     } catch (err) {
         console.log(err);

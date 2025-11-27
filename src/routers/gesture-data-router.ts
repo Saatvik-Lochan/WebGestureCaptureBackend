@@ -95,7 +95,7 @@ function filePathFromFilename(fileName: string): string {
     return path.join(__rootdir, 'data_files', fileName);
 }
 
-async function appendArrayToFile(filePath: string, buffer: ArrayBuffer) {
+async function appendArrayToFile(filePath: string, buffer: ArrayBufferLike) {
     let fileHandle: FileHandle;
 
     try {
@@ -104,11 +104,18 @@ async function appendArrayToFile(filePath: string, buffer: ArrayBuffer) {
         fileHandle = await open(filePath, 'a');
 
         while (dataArray.length > 359) {
-            const row = dataArray.splice(0, 359).join(",") + "\n";
+            const row = dataArray.splice(0, 359)
+                .map(val => val.toFixed(3))
+                .join(",") + "\n";
             await fileHandle.appendFile(row);
         }
 
-        await fileHandle.appendFile(dataArray.join(","));
+        if (dataArray.length > 0) {
+            const row = dataArray
+                .map(val => val.toFixed(3))
+                .join(",") + "\n";
+            await fileHandle.appendFile(row);
+        }
     } catch (err) {
         throw err;
     } finally {
@@ -138,7 +145,7 @@ async function sendData(req: GestureDataRequest, res: Response) {
     console.log("received append-data request!");
     try {
         const filePath = filePathFromFilename(req.file_name);
-        await appendArrayToFile(filePath, req.file.buffer.buffer)
+        await appendArrayToFile(filePath, req.file.buffer.buffer as ArrayBuffer)
         return res.status(201).send("Data received");
     } catch (err) {
         console.log(err.message);
