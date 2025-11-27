@@ -8,7 +8,7 @@ This project is to be used in conjunction with:
  - Application: [GestureLogger](https://github.com/Saatvik-Lochan/GestureLogger)
 
 ## Installation and Usage
-You can use this service at https://gesturelogger.com:8000. Though we 
+You can use this service at https://gesturelogger.com. Though we 
 recommend you host your own service along with hosting your own [frontend](https://github.com/Saatvik-Lochan/WebGestureCapture).
 
 ### Self Hosting
