@@ -6,6 +6,7 @@ import { participantRouter } from './routers/participant-router.js';
 import { trialRouter } from './routers/trial-router.js';
 import { gestureDataRouter } from './routers/gesture-data-router.js';
 import { demonstrationRouter } from './routers/demonstration-router.js';
+import { portalRouter } from './routers/portal-router.js';
 import { config } from 'dotenv';
 import { CronJob } from 'cron';
 import { cleanupAll } from './cleanup.js';
@@ -30,6 +31,7 @@ app.use('/participant', participantRouter); // manages participants
 app.use('/trial', trialRouter); // deals with browser side client 
 app.use('/gesture-data', gestureDataRouter) // deals with sending gesture data
 app.use('/demonstration', demonstrationRouter) // deals with recording and sending gesture demonstrations
+app.use('/portal-api', portalRouter) // unified portal: project manager + participant (in-lab and Prolific)
 
 // Start server
 if (process.env.USE_CERTIFICATE == "true") {
